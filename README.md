@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agent Studio — Enterprise Platform
 
-## Getting Started
+Enterprise-grade platform for designing, evaluating, deploying, and governing custom AI agents with secure runtime orchestration at scale.
 
-First, run the development server:
+## Capabilities
+
+### Agent Authoring & Lifecycle
+- Full lifecycle: **draft → in review → staging → production → deprecated**
+- Version snapshots with change summaries
+- Tool allowlist configuration per agent
+- RBAC-gated lifecycle transitions
+
+### Evaluation Framework
+- Standard eval suites per agent (3+ test cases)
+- **80% pass-rate gate** blocks production promotion
+- Eval history and regression tracking
+- `/agents/[id]/evaluations`
+
+### Governance & Compliance
+- **5 enterprise roles**: Platform Admin, Agent Builder, Operator, Security Reviewer, Viewer
+- Policy engine: PII redaction, tool allowlist, eval gate, RBAC enforcement
+- **Approval workflows** for high-risk tools and production deploys
+- Immutable audit trail with correlation IDs
+
+### Runtime Orchestration
+- Invocation queue with concurrency controls
+- Per-actor rate limiting
+- **SLO dashboards**: availability, P95 latency, throughput, error rate
+- Per-invocation telemetry (region, latency, status)
+
+### Release Management
+- Change-control release records with risk assessment
+- Security reviewer approval required for production
+- Release history and rollback tracking
+
+### Enterprise Roadmap
+- Multi-quarter plan at `/roadmap` with milestones, dependencies, and risks
+- Engineering operating standards: arch reviews, SLOs, incident management, change control
+
+## Quick Start
 
 ```bash
+npm install
+cp .env.example .env.local
+# Add OPENAI_API_KEY for live playground
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Roles (sidebar switcher)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Role | Capabilities |
+|------|-------------|
+| Platform Admin | Full access |
+| Agent Builder | Create agents, deploy to staging, run evals |
+| Security Reviewer | Approve releases, resolve approval requests, deploy to production |
+| Operator | Runtime management, staging deploys |
+| Viewer | Read-only |
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+```
+┌──────────────────────────────────────────────────────────────┐
+│  UI: Dashboard · Roadmap · Agents · Runtime · Releases       │
+│      Governance · Approvals · Playground                       │
+└──────────────────────────┬───────────────────────────────────┘
+                           │
+┌──────────────────────────▼───────────────────────────────────┐
+│  Governance: RBAC · Policies · Approvals · Audit Trail         │
+└──────────────────────────┬───────────────────────────────────┘
+                           │
+┌──────────────────────────▼───────────────────────────────────┐
+│  Lifecycle: Transitions · Eval Gates · Release Control         │
+└──────────────────────────┬───────────────────────────────────┘
+                           │
+┌──────────────────────────▼───────────────────────────────────┐
+│  Runtime: Queue · Rate Limits · SLOs · AI SDK Tool Loop        │
+└──────────────────────────┬───────────────────────────────────┘
+                           │
+┌──────────────────────────▼───────────────────────────────────┐
+│  Company Tool Catalog (CRM, Tickets, Docs, Finance, etc.)      │
+└──────────────────────────────────────────────────────────────┘
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 · Vercel AI SDK · shadcn/ui · Tailwind CSS v4
